@@ -47,4 +47,4 @@ O prazo padrão é **10/12/2026 às 23:59:59, horário de Brasília**. O formul�
 
 O Apps Script cria a aba `Confirmacoes` na planilha na primeira resposta. Cada pessoa fica em uma linha; um novo envio da mesma família com o mesmo nome atualiza essa linha. Contatos existentes não são enviados nem exibidos no frontend.
 
-> O formulário envia JSON como `text/plain` para evitar uma solicitação CORS de preflight. O acesso ao Web App precisa estar publicado para qualquer pessoa. Se o navegador reportar bloqueio CORS, confira a implantação e a URL `/exec`; a resposta não será considerada sucesso sem o JSON `{ "ok": true }`.
+> O navegador envia o formulário para a rota local `/api/rsvp`. Essa rota encaminha o JSON ao Apps Script no servidor como `text/plain;charset=utf-8`, evitando CORS no navegador e preservando o formato lido por `JSON.parse(e.postData.contents)`. O acesso ao Web App precisa estar publicado para qualquer pessoa; o resultado só é considerado sucesso quando o Apps Script retorna `{ "ok": true }`.

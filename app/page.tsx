@@ -167,17 +167,22 @@ export default function Home() {
     setFeedback("");
     setFeedbackKind("");
     try {
-      const response = await fetch(GSCRIPT_URL, {
+      const response = await fetch("/api/rsvp", {
         method: "POST",
-        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!response.ok) {
-        throw new Error(`O serviço respondeu com status ${response.status}.`);
+      let result: { ok?: boolean; message?: string };
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("O servidor retornou uma resposta inválida.");
       }
-      const result: { ok?: boolean; message?: string } = await response.json();
-      if (!result.ok) {
-        throw new Error(result.message || "Não foi possível registrar a resposta.");
+      if (!response.ok || !result.ok) {
+        throw new Error(
+          result.message ||
+            `Não foi possível registrar a resposta (HTTP ${response.status}).`,
+        );
       }
       setSubmitted(true);
       setFeedback("Presença registrada. Obrigado por responder!");
