@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f2eb;
+  color: #28352f;
+  font-family: var(--font-sans), Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #dce5dc;
+}
+
+.floral-mark {
+  color: #b28c5b;
+  letter-spacing: 0.32em;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid #deded5;
+  border-radius: 0.8rem;
+  background: #fff;
+  padding: 0.85rem 0.95rem;
+  color: #28352f;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field:focus {
+  border-color: #78907c;
+  box-shadow: 0 0 0 3px rgb(120 144 124 / 15%);
+}
+
+.field::placeholder {
+  color: #9a9d94;
+}
+
+.field:disabled {
+  background: #f5f4f0;
+  cursor: not-allowed;
+}
